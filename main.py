@@ -18,6 +18,8 @@ CHECK (fail=reroll): mole/eye-spacing=ref; bob same; skin real; key left/3200K; 
 
 
 def main():
+    # Gate check before writing: non-blank and inside the 1000-char limit.
+    assert ENTRY.strip(), "entry must not be only white space"
     assert 1 <= len(ENTRY) <= 1000, len(ENTRY)
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
